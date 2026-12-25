@@ -8,93 +8,189 @@
 <meta property="og:title" content="Maha Bakir, étudiante en gestion">
 <meta property="og:description" content="Parcours, compétences et objectifs.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://dalhoumii.github.io/maha-bakir/maha.jpg">
 <meta name="theme-color" content="#f3f7f9">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 30V15a11 11 0 0 1 22 0v15z' fill='%231d5fa8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-/* Palette : murs blanchis à la chaux, portes bleues et oliviers de Djerba */
+/* Djerba : murs à la chaux, portes bleues cloutées, bougainvilliers, mer, aurore */
 :root {
-  --chaux: #f3f7f9;
-  --blanc: #ffffff;
-  --encre: #14293d;
-  --doux: #4a6075;
-  --porte: #1d5fa8;
-  --ciel: #cfe3f0;
-  --olive: #66743a;
-  --trait: #cbd8e1;
+  --chaux: #f3f7f9; --encre: #14293d; --doux: #4a6075; --trait: #cbd8e1;
+  --porte: #1d5fa8; --mer: #154a86; --ciel: #cfe3f0;
+  --bougain: #c72c77; --rose: #e2609c; --aurore: #f6b586;
   --titre: "Young Serif", Georgia, serif;
   --texte: "Figtree", system-ui, sans-serif;
+  --doucement: cubic-bezier(.2,.75,.2,1);
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; }
-body { background: var(--chaux); color: var(--encre); font: 400 1.0625rem/1.65 var(--texte); }
+body { background: var(--chaux); color: var(--encre); font: 400 1.0625rem/1.65 var(--texte); overflow-x: clip; }
 a { color: inherit; }
-a:focus-visible { outline: 3px solid var(--porte); outline-offset: 4px; border-radius: 2px; }
+:focus-visible { outline: 3px solid var(--bougain); outline-offset: 4px; border-radius: 4px; }
+.mer :focus-visible { outline-color: #fff; }
 h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.1; text-wrap: balance; }
-h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
+h2 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
 p { max-width: 60ch; text-wrap: pretty; }
-ul { list-style: none; padding: 0; }
-.cadre { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+ul, ol { list-style: none; padding: 0; }
+svg { display: block; }
+.cadre { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+.defs { position: absolute; width: 0; height: 0; }
 
-.haut { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.25rem; }
+/* En-tête */
+.haut { display: flex; justify-content: space-between; align-items: center; gap: .5rem 2rem; flex-wrap: wrap; padding-block: 1.25rem; }
 .haut > a { font-family: var(--titre); font-size: 1.2rem; text-decoration: none; }
 .haut ul { display: flex; gap: 1.5rem; }
-.haut li a { display: block; padding-block: .5rem; text-decoration: none; font-weight: 500; }
-.haut li a:hover { color: var(--porte); }
+.haut li a { display: block; padding-block: .5rem; text-decoration: none; font-weight: 500; background: linear-gradient(var(--bougain), var(--bougain)) 0 85% / 0 2px no-repeat; transition: background-size .35s var(--doucement); }
+.haut li a:hover { background-size: 100% 2px; }
 
-.accueil { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; padding-block: 2.5rem 5rem; }
-h1 { font-size: clamp(3.25rem, 9vw, 6.25rem); line-height: .98; letter-spacing: -.02em; }
-.accueil p { margin-top: 1.5rem; font-size: 1.2rem; color: var(--doux); max-width: 38ch; }
-.bouton { display: inline-block; margin-top: 2rem; padding: .8rem 1.5rem; background: var(--porte); color: #fff; text-decoration: none; font-weight: 600; border-radius: 6px; }
-.bouton:hover { background: #174d89; }
-.accueil img { width: 100%; max-width: 420px; height: auto; display: block; justify-self: end; border: 12px solid var(--porte); border-bottom-width: 0; border-radius: 210px 210px 0 0; }
+/* Accueil */
+.accueil { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; padding-block: 3rem 5rem; }
+h1 { font-size: clamp(4rem, 12vw, 9rem); line-height: .95; letter-spacing: -.025em; }
+h1 span { display: block; overflow: hidden; padding-block: .06em; margin-block: -.03em; }
+h1 i { display: block; font-style: normal; animation: monte 1.1s var(--doucement) both; }
+h1 span + span i { animation-delay: .14s; color: var(--porte); }
+.accueil p { margin-top: 1.5rem; font-size: 1.2rem; color: var(--doux); max-width: 38ch; animation: arrive .9s .5s var(--doucement) both; }
+.bouton { display: inline-block; padding: .85rem 1.6rem; background: var(--porte); color: #fff; text-decoration: none; font: 600 1.0625rem/1.4 var(--texte); border: 0; border-radius: 1.6rem 1.6rem 6px 6px; cursor: pointer; transition: background .25s, transform .35s var(--doucement); }
+.bouton:hover { background: var(--bougain); transform: translateY(-3px); }
+.accueil .bouton { margin-top: 2rem; animation: arrive .9s .65s var(--doucement) backwards; }
 
-.bande { background: var(--blanc); }
-.section { padding-block: 5rem; }
-.deux { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem 3rem; }
-.deux p + p { margin-top: 1rem; }
+/* La porte */
+.seuil { position: relative; width: min(100%, 420px); justify-self: end; }
+.porte { position: relative; aspect-ratio: 420 / 517; border: 12px solid var(--porte); border-bottom: 0; border-radius: 210px 210px 0 0; overflow: hidden; perspective: 1100px; background: #efefef; }
+.porte img { width: 100%; height: 100%; object-fit: cover; display: block; animation: approche 2.4s .5s var(--doucement) both; }
+.battant { position: absolute; top: -1px; bottom: -1px; width: 50.3%; backface-visibility: hidden; animation: ouvre 1.9s .7s cubic-bezier(.6,.02,.2,1) forwards; }
+.battant svg { width: 100%; height: 100%; }
+.gauche { left: 0; transform-origin: 0 50%; --a: 100deg; }
+.droite { right: 0; transform-origin: 100% 50%; --a: -100deg; }
+.droite svg { transform: scaleX(-1); }
+.branche { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 420 / 517; overflow: visible; pointer-events: none; }
+.eclot { animation: eclot .9s var(--d) cubic-bezier(.3,1.5,.5,1) both; }
+.f1 { color: var(--bougain); } .f2 { color: var(--rose); } .f3 { color: #d84389; }
 
-.trajet { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3rem; }
-.trajet li { position: relative; padding: 2rem 2rem 0 0; border-top: 2px solid var(--porte); }
-.trajet li::before { content: ""; position: absolute; top: -9px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--porte); }
-.trajet li:last-child { border-top-style: dashed; }
-.trajet li:last-child::before { background: var(--chaux); border: 2px solid var(--porte); }
-.trajet h3 { font-size: 1.4rem; margin-bottom: .5rem; }
-.trajet p { color: var(--doux); }
+/* La mer */
+.vagues { position: relative; height: 110px; overflow: hidden; margin-bottom: -1px; }
+.vagues svg { position: absolute; bottom: 0; left: 0; width: 200%; min-width: 2400px; height: 100%; animation: derive 26s linear infinite; }
+.vagues svg:nth-child(2) { animation-duration: 18s; animation-direction: reverse; }
+.vagues svg:nth-child(3) { animation-duration: 13s; }
+.mer { background: var(--mer); color: #fff; }
+.apropos { padding-block: 4rem 3rem; }
+.apropos p { font-family: var(--titre); font-size: clamp(1.55rem, 3.7vw, 2.7rem); line-height: 1.35; max-width: 27em; margin-top: 1.5rem; }
+.apropos h2, .objectif h2 { font: 600 1.0625rem/1.4 var(--texte); color: var(--ciel); }
+.mot { opacity: .35; transition: opacity .5s; }
+.mot.lu { opacity: 1; }
 
-.competences { display: grid; gap: .25rem; }
-.competences li { font-family: var(--titre); font-size: clamp(1.9rem, 5vw, 3.25rem); line-height: 1.25; color: var(--porte); }
-.qualites { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--trait); display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem 2rem; }
-.qualites li { font-weight: 500; }
+.parcours { padding-block: 5rem 8rem; }
+.trajet { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 7rem; }
+.trajet::before { content: ""; position: absolute; top: 0; left: 0; right: 0; border-top: 2px dashed rgb(255 255 255 / .4); }
+.sillage { position: absolute; top: 0; left: 0; height: 2px; width: var(--x, 0); background: #fff; }
+.bateau { position: absolute; left: 0; top: 0; width: 84px; margin: -80px 0 0 -42px; transform: translate(var(--x, 0), var(--y, 0)); }
+.bateau svg { width: 100%; animation: tangue 3.6s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+html:not(.js) .bateau { display: none; }
+.trajet li { position: relative; padding: 2.25rem 2rem 0 0; }
+.trajet li::before { content: ""; position: absolute; top: -8px; left: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--mer); border: 2px solid #fff; transition: background .4s, box-shadow .6s; }
+.trajet li.atteint::before { background: var(--rose); box-shadow: 0 0 0 8px rgb(226 96 156 / .28); }
+.trajet h3 { font-size: 1.7rem; margin-bottom: .5rem; }
+.trajet p { color: var(--ciel); max-width: 30ch; }
 
-.objectif { background: var(--porte); color: #fff; }
-.objectif p { font-family: var(--titre); font-size: clamp(1.4rem, 3.2vw, 2.15rem); line-height: 1.4; max-width: 30em; margin-top: 1.5rem; }
-.objectif h2 { font: 600 1.0625rem/1.4 var(--texte); color: var(--ciel); }
+/* Compétences */
+.competences { padding-block: 5rem 6rem; }
+.arches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+.arche { border-radius: 999px 999px 0 0; padding: 3.2rem 1rem 2rem; text-align: center; color: #fff; background: var(--fond); transition: transform .5s var(--doucement); }
+.arche:hover { transform: translateY(-10px); }
+.arche svg { width: min(72%, 200px); margin-inline: auto; overflow: visible; }
+.arche h3 { font-size: clamp(1.35rem, 2.3vw, 1.8rem); margin-top: 1.25rem; }
+.bleu { --fond: var(--porte); } .fuchsia { --fond: var(--bougain); } .aube { --fond: var(--aurore); color: var(--encre); }
+.anneau { fill: none; stroke: currentColor; stroke-width: 9; transition: transform 1.3s var(--d, 0s) var(--doucement); }
+.carreau { fill: currentColor; transform-box: fill-box; transform-origin: center; transition: transform 1.1s var(--d) var(--doucement); }
+.onde { fill: none; stroke: currentColor; stroke-width: 9; stroke-linecap: round; transition: opacity .6s var(--d), transform .9s var(--d) var(--doucement); transform-origin: 60px 110px; }
+.js .arche:not(.vu) .anneau { transform: translate(var(--tx), var(--ty)); }
+.js .arche:not(.vu) .carreau { transform: translate(var(--tx), var(--ty)) rotate(var(--r)); }
+.js .arche:not(.vu) .onde { opacity: 0; transform: scale(.4); }
+.qualites { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 3.5rem; }
+.qualites li { display: flex; align-items: center; gap: .7rem; font-family: var(--titre); font-size: 1.3rem; }
+.qualites svg { width: 30px; height: 30px; flex: none; overflow: visible; color: var(--bougain); transition: transform .9s var(--doucement); }
+.qualites li:hover svg { transform: rotate(180deg) scale(1.2); }
 
-.courriel { display: inline-block; margin-top: .5rem; font-family: var(--titre); font-size: clamp(1.3rem, 4vw, 2.15rem); color: var(--porte); text-decoration-thickness: 2px; text-underline-offset: .25em; overflow-wrap: anywhere; }
-.reseau { margin-top: 1.5rem; }
-.reseau a { color: var(--porte); font-weight: 600; text-underline-offset: .2em; }
-.reseau a:hover, .courriel:hover { color: var(--encre); }
+/* Objectifs : l'aurore */
+.objectif { position: relative; overflow: hidden; color: #fff; min-height: min(820px, 100vh); padding-block: 6rem 20rem; background: linear-gradient(#173b72 0, #4c5296 42%, #cc6f98 72%, #f6b586 92%); }
+.objectif p { position: relative; font-family: var(--titre); font-size: clamp(1.7rem, 4.3vw, 3.1rem); line-height: 1.3; max-width: 20em; margin-top: 1.25rem; }
+.soleil { position: absolute; left: 68%; bottom: 60px; width: 190px; height: 190px; margin-left: -95px; border-radius: 50%; background: #fff0d2; box-shadow: 0 0 90px 40px rgb(255 226 178 / .55); transform: translateY(calc((1 - var(--s, 1)) * 230px)); }
+.rivage { position: absolute; left: 50%; bottom: -1px; width: max(100% + 6px, 1100px); transform: translateX(-50%); height: 230px; }
 
-footer { border-top: 1px solid var(--trait); padding-block: 2rem; color: var(--doux); }
+/* Contact */
+.contact { padding-block: 6rem; text-align: center; }
+.contact h2 + p { margin: 1rem auto 0; color: var(--doux); }
+.courriel { display: inline-block; margin-top: 1.25rem; font-family: var(--titre); font-size: clamp(1.45rem, 6vw, 4rem); line-height: 1.3; color: var(--porte); text-decoration: none; background: linear-gradient(var(--rose), var(--rose)) 0 96% / 100% 3px no-repeat; transition: color .3s; }
+.courriel:hover { color: var(--bougain); }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2.25rem; }
+.clair { background: transparent; color: var(--porte); box-shadow: inset 0 0 0 2px var(--porte); }
+.clair:hover { color: #fff; box-shadow: none; }
+html:not(.js) #copier { display: none; }
+footer { border-top: 1px solid var(--trait); padding-block: 2rem; color: var(--doux); text-align: center; }
+#petales { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+.js .entre { opacity: 0; transform: translateY(36px); transition: opacity .9s var(--e, 0s), transform .9s var(--e, 0s) var(--doucement); }
+.js .entre.vu { opacity: 1; transform: none; }
+
+@keyframes monte { from { transform: translateY(110%); } }
+@keyframes arrive { from { opacity: 0; transform: translateY(22px); } }
+@keyframes approche { from { transform: scale(1.18); } }
+@keyframes ouvre { to { transform: rotateY(var(--a)); visibility: hidden; } }
+@keyframes eclot { from { transform: scale(0) rotate(-90deg); } }
+@keyframes derive { to { transform: translateX(-50%); } }
+@keyframes tangue { from { transform: rotate(-4deg) translateY(2px); } to { transform: rotate(4deg) translateY(-3px); } }
 
 @media (max-width: 760px) {
-  .accueil { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 1.5rem 3.5rem; }
-  .accueil img { max-width: 340px; justify-self: center; }
-  .section { padding-block: 3.5rem; }
-  .deux { grid-template-columns: 1fr; }
-  .trajet { grid-template-columns: 1fr; margin-left: 8px; }
-  .trajet li, .trajet li:last-child { border-top: 0; border-left: 2px solid var(--porte); padding: 0 0 2.25rem 1.75rem; }
-  .trajet li:last-child { border-left-style: dashed; padding-bottom: 0; }
-  .trajet li::before { top: 5px; left: -9px; }
+  .accueil { grid-template-columns: 1fr; gap: 3.5rem; padding-block: 1rem 3rem; }
+  .seuil { width: min(82%, 340px); justify-self: center; }
+  .vagues { height: 70px; }
+  .apropos { padding-block: 3rem 1rem; }
+  .parcours { padding-block: 4rem 5rem; }
+  .trajet { grid-template-columns: 1fr; margin: 3.5rem 0 0 30px; }
+  .trajet::before { right: auto; bottom: 0; border-top: 0; border-left: 2px dashed rgb(255 255 255 / .4); }
+  .sillage { width: 2px; height: var(--y, 0); }
+  .bateau { width: 58px; margin: -48px 0 0 -29px; }
+  .trajet li { padding: 0 0 4rem 2.75rem; }
+  .trajet li:last-child { padding-bottom: 1rem; }
+  .trajet li::before { top: 6px; left: -8px; }
+  .competences, .contact { padding-block: 4rem; }
+  .arches { grid-template-columns: 1fr; justify-items: center; }
+  .arche { width: min(100%, 270px); }
+  .qualites { flex-direction: column; }
+  .objectif { padding-block: 4.5rem 19rem; min-height: 0; }
+  .soleil { width: 140px; height: 140px; margin-left: -70px; }
 }
-@media (max-width: 420px) { .haut ul { gap: 1.1rem; } .qualites { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before { animation: none !important; transition: none !important; }
+  .battant { display: none; }
+}
 </style>
 </head>
 <body>
+<svg class="defs" aria-hidden="true">
+  <symbol id="fleur" viewBox="-34 -34 68 68" overflow="visible" width="68" height="68" x="-34" y="-34">
+    <g fill="currentColor"><path id="petale" d="M0 2C-17-5-15-25 0-33 15-25 17-5 0 2z"/><use href="#petale" transform="rotate(120)"/><use href="#petale" transform="rotate(240)"/></g>
+    <path d="M0 0V-22M0 0l19 11M0 0l-19 11" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><circle r="4" fill="#fff3d6"/>
+  </symbol>
+  <symbol id="feuille" viewBox="-34 -34 68 68" overflow="visible" width="68" height="68" x="-34" y="-34">
+    <path d="M0 6C-16-4-13-24 0-38 13-24 16-4 0 6z" fill="#5f7438"/><path d="M0 6V-30" stroke="#43552a" stroke-width="1.5"/>
+  </symbol>
+  <symbol id="battant" viewBox="0 0 198 505" preserveAspectRatio="none">
+    <path fill="#1d5fa8" d="M0 0h198v505H0z"/><path fill="#2369b6" d="M14 300h170v190H14z"/>
+    <path d="M196.500 0v505" stroke="#113f73" stroke-width="3"/>
+    <g fill="none" stroke="#0f2f55" stroke-width="6" stroke-linecap="round" stroke-dasharray="0 11">
+      <path d="M22 290V198A176 176 0 0 1 186 22"/><path d="M50 290V206A140 140 0 0 1 186 66"/>
+      <path d="M186 110a76 76 0 0 0 0 152"/><path d="M186 146a40 40 0 0 0 0 80"/>
+      <path d="M22 308h154M22 482h154M22 308v174M178 308v174"/><path d="M100 330l58 65-58 65-58-65z"/><path d="M100 366l26 29-26 29-26-29z"/>
+    </g>
+    <circle cx="170" cy="284" r="13" fill="none" stroke="#0f2f55" stroke-width="5"/>
+  </symbol>
+</svg>
+
 <header class="cadre haut" id="haut">
   <a href="#haut">Maha Bakir</a>
   <nav aria-label="Navigation principale">
@@ -109,65 +205,286 @@ footer { border-top: 1px solid var(--trait); padding-block: 2rem; color: var(--d
 <main>
   <section class="cadre accueil">
     <div>
-      <h1>Maha Bakir</h1>
+      <h1 aria-label="Maha Bakir"><span><i>Maha</i></span><span><i>Bakir</i></span></h1>
       <p>Étudiante en deuxième année de gestion à l'ISCAE Manouba. J'ai 20 ans, je réside à Djerba et j'étudie à Tunis.</p>
       <a class="bouton" href="#parcours">Découvrir mon parcours</a>
     </div>
-    <img src="maha.jpg" width="723" height="904" alt="Portrait de Maha Bakir">
+    <div class="seuil">
+      <div class="porte">
+        <img src="maha.jpg" width="723" height="904" alt="Portrait de Maha Bakir">
+        <div class="battant gauche" aria-hidden="true"><svg><use href="#battant"/></svg></div>
+        <div class="battant droite" aria-hidden="true"><svg><use href="#battant"/></svg></div>
+      </div>
+      <svg class="branche" viewBox="0 0 420 517" aria-hidden="true">
+<g transform="translate(-12 205) rotate(335) scale(0.63)"><use href="#feuille" class="eclot feuille" style="--d:1.23s"/></g>
+<g transform="translate(11 160) rotate(126) scale(0.82)"><use href="#feuille" class="eclot feuille" style="--d:1.06s"/></g>
+<g transform="translate(-7 155) rotate(46) scale(0.59)"><use href="#feuille" class="eclot feuille" style="--d:1.25s"/></g>
+<g transform="translate(-6 117) rotate(19) scale(0.73)"><use href="#feuille" class="eclot feuille" style="--d:1.20s"/></g>
+<g transform="translate(36 96) rotate(37) scale(0.53)"><use href="#feuille" class="eclot feuille" style="--d:1.35s"/></g>
+<g transform="translate(50 83) rotate(213) scale(0.92)"><use href="#feuille" class="eclot feuille" style="--d:1.26s"/></g>
+<g transform="translate(42 79) rotate(213) scale(0.83)"><use href="#feuille" class="eclot feuille" style="--d:1.35s"/></g>
+<g transform="translate(46 66) rotate(357) scale(0.55)"><use href="#feuille" class="eclot feuille" style="--d:1.49s"/></g>
+<g transform="translate(72 41) rotate(179) scale(0.88)"><use href="#feuille" class="eclot feuille" style="--d:1.54s"/></g>
+<g transform="translate(57 24) rotate(86) scale(0.55)"><use href="#feuille" class="eclot feuille" style="--d:1.45s"/></g>
+<g transform="translate(57 48) rotate(311) scale(0.52)"><use href="#feuille" class="eclot feuille" style="--d:1.51s"/></g>
+<g transform="translate(98 37) rotate(72) scale(0.86)"><use href="#feuille" class="eclot feuille" style="--d:1.62s"/></g>
+<g transform="translate(85 53) rotate(5) scale(0.84)"><use href="#feuille" class="eclot feuille" style="--d:1.50s"/></g>
+<g transform="translate(83 32) rotate(3) scale(0.67)"><use href="#feuille" class="eclot feuille" style="--d:1.55s"/></g>
+<g transform="translate(130 -7) rotate(47) scale(0.81)"><use href="#feuille" class="eclot feuille" style="--d:1.54s"/></g>
+<g transform="translate(155 -19) rotate(11) scale(0.52)"><use href="#feuille" class="eclot feuille" style="--d:1.60s"/></g>
+<g transform="translate(200 -18) rotate(308) scale(0.64)"><use href="#feuille" class="eclot feuille" style="--d:1.87s"/></g>
+<g transform="translate(236 1) rotate(102) scale(0.76)"><use href="#feuille" class="eclot feuille" style="--d:1.81s"/></g>
+<g transform="translate(277 -9) rotate(58) scale(0.59)"><use href="#feuille" class="eclot feuille" style="--d:1.97s"/></g>
+<g transform="translate(301 2) rotate(31) scale(0.56)"><use href="#feuille" class="eclot feuille" style="--d:1.97s"/></g>
+<g transform="translate(-17 203) rotate(208) scale(0.70)"><use href="#feuille" class="eclot feuille" style="--d:1.08s"/></g>
+<g transform="translate(-20 208) rotate(262) scale(0.86)"><use href="#feuille" class="eclot feuille" style="--d:0.98s"/></g>
+<g transform="translate(-4 228) rotate(59) scale(0.83)"><use href="#feuille" class="eclot feuille" style="--d:1.21s"/></g>
+<g transform="translate(-22 234) rotate(174) scale(0.64)"><use href="#feuille" class="eclot feuille" style="--d:1.05s"/></g>
+<g transform="translate(0 252) rotate(139) scale(0.93)"><use href="#feuille" class="eclot feuille" style="--d:1.31s"/></g>
+<g transform="translate(-17 321) rotate(125) scale(0.76)"><use href="#feuille" class="eclot feuille" style="--d:1.66s"/></g>
+<g transform="translate(-23 247) rotate(238) scale(0.70)"><use href="#fleur" class="eclot fleur f1" style="--d:1.11s"/></g>
+<g transform="translate(-4 255) rotate(95) scale(0.54)"><use href="#fleur" class="eclot fleur f1" style="--d:0.98s"/></g>
+<g transform="translate(-29 219) rotate(304) scale(0.94)"><use href="#fleur" class="eclot fleur f3" style="--d:1.18s"/></g>
+<g transform="translate(-13 208) rotate(270) scale(0.53)"><use href="#fleur" class="eclot fleur f1" style="--d:0.95s"/></g>
+<g transform="translate(-26 193) rotate(302) scale(0.88)"><use href="#fleur" class="eclot fleur f3" style="--d:1.11s"/></g>
+<g transform="translate(9 183) rotate(161) scale(0.84)"><use href="#fleur" class="eclot fleur f1" style="--d:1.15s"/></g>
+<g transform="translate(6 191) rotate(148) scale(0.67)"><use href="#fleur" class="eclot fleur f3" style="--d:1.26s"/></g>
+<g transform="translate(3 164) rotate(240) scale(0.67)"><use href="#fleur" class="eclot fleur f2" style="--d:1.23s"/></g>
+<g transform="translate(8 171) rotate(138) scale(0.65)"><use href="#fleur" class="eclot fleur f1" style="--d:1.13s"/></g>
+<g transform="translate(-21 167) rotate(96) scale(0.70)"><use href="#fleur" class="eclot fleur f3" style="--d:1.10s"/></g>
+<g transform="translate(0 131) rotate(202) scale(0.69)"><use href="#fleur" class="eclot fleur f2" style="--d:1.15s"/></g>
+<g transform="translate(13 129) rotate(10) scale(0.59)"><use href="#fleur" class="eclot fleur f3" style="--d:1.19s"/></g>
+<g transform="translate(-6 139) rotate(109) scale(0.70)"><use href="#fleur" class="eclot fleur f3" style="--d:1.10s"/></g>
+<g transform="translate(19 127) rotate(65) scale(0.93)"><use href="#fleur" class="eclot fleur f3" style="--d:1.26s"/></g>
+<g transform="translate(14 136) rotate(159) scale(0.91)"><use href="#fleur" class="eclot fleur f1" style="--d:1.34s"/></g>
+<g transform="translate(4 117) rotate(283) scale(0.59)"><use href="#fleur" class="eclot fleur f2" style="--d:1.37s"/></g>
+<g transform="translate(13 94) rotate(305) scale(0.72)"><use href="#fleur" class="eclot fleur f3" style="--d:1.30s"/></g>
+<g transform="translate(22 107) rotate(334) scale(0.88)"><use href="#fleur" class="eclot fleur f2" style="--d:1.33s"/></g>
+<g transform="translate(19 129) rotate(35) scale(0.62)"><use href="#fleur" class="eclot fleur f1" style="--d:1.29s"/></g>
+<g transform="translate(25 112) rotate(67) scale(0.54)"><use href="#fleur" class="eclot fleur f2" style="--d:1.21s"/></g>
+<g transform="translate(43 89) rotate(299) scale(0.93)"><use href="#fleur" class="eclot fleur f1" style="--d:1.36s"/></g>
+<g transform="translate(10 93) rotate(17) scale(0.51)"><use href="#fleur" class="eclot fleur f2" style="--d:1.37s"/></g>
+<g transform="translate(22 69) rotate(66) scale(0.86)"><use href="#fleur" class="eclot fleur f2" style="--d:1.44s"/></g>
+<g transform="translate(33 75) rotate(194) scale(0.76)"><use href="#fleur" class="eclot fleur f1" style="--d:1.40s"/></g>
+<g transform="translate(34 57) rotate(277) scale(0.54)"><use href="#fleur" class="eclot fleur f1" style="--d:1.44s"/></g>
+<g transform="translate(40 46) rotate(188) scale(0.64)"><use href="#fleur" class="eclot fleur f1" style="--d:1.46s"/></g>
+<g transform="translate(28 57) rotate(226) scale(0.72)"><use href="#fleur" class="eclot fleur f2" style="--d:1.35s"/></g>
+<g transform="translate(43 51) rotate(102) scale(0.90)"><use href="#fleur" class="eclot fleur f3" style="--d:1.39s"/></g>
+<g transform="translate(81 36) rotate(266) scale(0.72)"><use href="#fleur" class="eclot fleur f3" style="--d:1.41s"/></g>
+<g transform="translate(67 28) rotate(9) scale(0.79)"><use href="#fleur" class="eclot fleur f1" style="--d:1.47s"/></g>
+<g transform="translate(84 38) rotate(327) scale(0.86)"><use href="#fleur" class="eclot fleur f3" style="--d:1.61s"/></g>
+<g transform="translate(105 25) rotate(276) scale(0.81)"><use href="#fleur" class="eclot fleur f3" style="--d:1.54s"/></g>
+<g transform="translate(103 22) rotate(358) scale(0.91)"><use href="#fleur" class="eclot fleur f3" style="--d:1.43s"/></g>
+<g transform="translate(109 9) rotate(237) scale(0.65)"><use href="#fleur" class="eclot fleur f1" style="--d:1.65s"/></g>
+<g transform="translate(109 -6) rotate(63) scale(0.60)"><use href="#fleur" class="eclot fleur f1" style="--d:1.67s"/></g>
+<g transform="translate(128 11) rotate(164) scale(0.62)"><use href="#fleur" class="eclot fleur f1" style="--d:1.63s"/></g>
+<g transform="translate(109 18) rotate(281) scale(0.69)"><use href="#fleur" class="eclot fleur f1" style="--d:1.52s"/></g>
+<g transform="translate(116 32) rotate(17) scale(0.58)"><use href="#fleur" class="eclot fleur f1" style="--d:1.53s"/></g>
+<g transform="translate(110 9) rotate(265) scale(0.88)"><use href="#fleur" class="eclot fleur f2" style="--d:1.66s"/></g>
+<g transform="translate(115 -3) rotate(224) scale(0.74)"><use href="#fleur" class="eclot fleur f3" style="--d:1.56s"/></g>
+<g transform="translate(123 2) rotate(286) scale(0.62)"><use href="#fleur" class="eclot fleur f3" style="--d:1.65s"/></g>
+<g transform="translate(135 23) rotate(268) scale(0.62)"><use href="#fleur" class="eclot fleur f2" style="--d:1.61s"/></g>
+<g transform="translate(135 -5) rotate(14) scale(0.74)"><use href="#fleur" class="eclot fleur f2" style="--d:1.54s"/></g>
+<g transform="translate(137 -5) rotate(206) scale(0.62)"><use href="#fleur" class="eclot fleur f1" style="--d:1.64s"/></g>
+<g transform="translate(139 15) rotate(243) scale(0.74)"><use href="#fleur" class="eclot fleur f2" style="--d:1.55s"/></g>
+<g transform="translate(179 -5) rotate(125) scale(0.78)"><use href="#fleur" class="eclot fleur f3" style="--d:1.59s"/></g>
+<g transform="translate(173 -18) rotate(101) scale(0.82)"><use href="#fleur" class="eclot fleur f1" style="--d:1.82s"/></g>
+<g transform="translate(179 -0) rotate(81) scale(0.74)"><use href="#fleur" class="eclot fleur f3" style="--d:1.82s"/></g>
+<g transform="translate(199 -20) rotate(313) scale(0.76)"><use href="#fleur" class="eclot fleur f3" style="--d:1.68s"/></g>
+<g transform="translate(231 8) rotate(68) scale(0.90)"><use href="#fleur" class="eclot fleur f1" style="--d:1.72s"/></g>
+<g transform="translate(228 -4) rotate(215) scale(0.74)"><use href="#fleur" class="eclot fleur f1" style="--d:1.86s"/></g>
+<g transform="translate(252 -16) rotate(324) scale(0.84)"><use href="#fleur" class="eclot fleur f3" style="--d:1.85s"/></g>
+<g transform="translate(274 -16) rotate(12) scale(0.52)"><use href="#fleur" class="eclot fleur f3" style="--d:1.90s"/></g>
+<g transform="translate(290 6) rotate(218) scale(0.73)"><use href="#fleur" class="eclot fleur f3" style="--d:1.91s"/></g>
+<g transform="translate(-5 211) rotate(322) scale(0.92)"><use href="#fleur" class="eclot fleur f1" style="--d:1.04s"/></g>
+<g transform="translate(-11 222) rotate(275) scale(0.81)"><use href="#fleur" class="eclot fleur f1" style="--d:1.21s"/></g>
+<g transform="translate(-14 260) rotate(272) scale(0.53)"><use href="#fleur" class="eclot fleur f2" style="--d:1.27s"/></g>
+<g transform="translate(-15 246) rotate(294) scale(0.51)"><use href="#fleur" class="eclot fleur f3" style="--d:1.29s"/></g>
+<g transform="translate(-23 279) rotate(331) scale(0.67)"><use href="#fleur" class="eclot fleur f2" style="--d:1.28s"/></g>
+<g transform="translate(-18 282) rotate(212) scale(0.94)"><use href="#fleur" class="eclot fleur f1" style="--d:1.40s"/></g>
+<g transform="translate(-12 299) rotate(23) scale(0.67)"><use href="#fleur" class="eclot fleur f2" style="--d:1.61s"/></g>
+<g transform="translate(-15 302) rotate(312) scale(0.77)"><use href="#fleur" class="eclot fleur f2" style="--d:1.49s"/></g>
+<g transform="translate(-19 324) rotate(146) scale(0.72)"><use href="#fleur" class="eclot fleur f2" style="--d:1.57s"/></g>
+      </svg>
+    </div>
   </section>
 
-  <section class="bande">
-    <div class="cadre section deux">
+  <div class="vagues" aria-hidden="true">
+    <svg viewBox="0 0 2400 110" preserveAspectRatio="none"><path fill="#cfe3f0" d="M0 40q150-44 300 0t300 0 300 0 300 0 300 0 300 0 300 0 300 0v70H0z"/></svg>
+    <svg viewBox="0 0 2400 110" preserveAspectRatio="none"><path fill="#6ba6d2" d="M0 62q100-36 200 0t200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0 200 0v48H0z"/></svg>
+    <svg viewBox="0 0 2400 110" preserveAspectRatio="none"><path fill="#154a86" d="M0 86q75-30 150 0t150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0 150 0v24H0z"/></svg>
+  </div>
+
+  <div class="mer">
+    <section class="cadre apropos">
       <h2>À propos de moi</h2>
-      <div>
-        <p>Je souhaite développer mes connaissances, découvrir de nouvelles expériences et améliorer mes compétences personnelles et professionnelles.</p>
-        <p>Je suis actuellement en phase de découverte et d'apprentissage.</p>
-      </div>
-    </div>
-  </section>
+      <p class="lecture">Je souhaite développer mes connaissances, découvrir de nouvelles expériences et améliorer mes compétences personnelles et professionnelles. Je suis actuellement en phase de découverte et d'apprentissage.</p>
+    </section>
 
-  <section class="cadre section" id="parcours">
-    <h2>Mon parcours</h2>
-    <ol class="trajet" style="list-style:none;padding:0">
-      <li><h3>Djerba</h3><p>L'île où je réside.</p></li>
-      <li><h3>Tunis</h3><p>Deuxième année en gestion à l'ISCAE Manouba, en cours.</p></li>
-      <li><h3>Prochaine étape</h3><p>Participer à l'organisation d'un événement, pour développer mes compétences pratiques.</p></li>
-    </ol>
-  </section>
-
-  <section class="bande" id="competences">
-    <div class="cadre section deux">
-      <h2>Compétences et qualités</h2>
-      <div>
-        <ul class="competences"><li>Coordination</li><li>Organisation</li><li>Communication</li></ul>
-        <ul class="qualites">
-          <li>Sérieuse et responsable</li>
-          <li>Dynamique et motivée</li>
-          <li>Organisée</li>
-          <li>Sociable et à l'écoute</li>
-          <li>Esprit d'équipe</li>
-        </ul>
+    <section class="cadre parcours" id="parcours">
+      <h2 class="entre">Mon parcours</h2>
+      <div class="trajet" id="trajet">
+        <div class="sillage" aria-hidden="true"></div>
+        <ol style="display:contents">
+          <li><h3>Djerba</h3><p>L'île où je réside.</p></li>
+          <li><h3>Tunis</h3><p>Deuxième année en gestion à l'ISCAE Manouba, en cours.</p></li>
+          <li><h3>Prochaine étape</h3><p>Participer à l'organisation d'un événement, pour développer mes compétences pratiques.</p></li>
+        </ol>
+        <div class="bateau" aria-hidden="true">
+          <svg viewBox="0 0 84 84"><path d="M41 6v54" stroke="#e9d9bd" stroke-width="3"/><path d="M45 8c22 14 30 32 31 48H45z" fill="#fff"/><path d="M37 18C24 30 16 42 13 56h24z" fill="#f9c9dd"/><path d="M6 62h72c-4 12-12 18-22 18H26C16 80 9 73 6 62z" fill="#c72c77"/><path d="M8 67h68" stroke="#fff" stroke-width="2.500"/></svg>
+        </div>
       </div>
-    </div>
+    </section>
+  </div>
+
+  <section class="cadre competences" id="competences">
+    <h2 class="entre">Compétences et qualités</h2>
+    <ul class="arches">
+      <li class="entre arche bleu">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle class="anneau" cx="100" cy="72" r="38" style="--tx:0px;--ty:-40px"/><circle class="anneau" cx="70" cy="122" r="38" style="--tx:-40px;--ty:30px;--d:.12s"/><circle class="anneau" cx="130" cy="122" r="38" style="--tx:40px;--ty:30px;--d:.24s"/></svg>
+        <h3>Coordination</h3>
+      </li>
+      <li class="entre arche fuchsia" style="--e:.12s">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><rect class="carreau" x="52" y="62" width="28" height="28" rx="4" style="--tx:7px;--ty:46px;--r:19deg;--d:0.00s"/><rect class="carreau" x="86" y="62" width="28" height="28" rx="4" style="--tx:-39px;--ty:-10px;--r:21deg;--d:0.05s"/><rect class="carreau" x="120" y="62" width="28" height="28" rx="4" style="--tx:-39px;--ty:24px;--r:1deg;--d:0.10s"/><rect class="carreau" x="52" y="96" width="28" height="28" rx="4" style="--tx:-36px;--ty:-22px;--r:29deg;--d:0.15s"/><rect class="carreau" x="86" y="96" width="28" height="28" rx="4" style="--tx:16px;--ty:-18px;--r:-18deg;--d:0.20s"/><rect class="carreau" x="120" y="96" width="28" height="28" rx="4" style="--tx:-40px;--ty:16px;--r:-55deg;--d:0.25s"/><rect class="carreau" x="52" y="130" width="28" height="28" rx="4" style="--tx:14px;--ty:-32px;--r:-18deg;--d:0.30s"/><rect class="carreau" x="86" y="130" width="28" height="28" rx="4" style="--tx:32px;--ty:40px;--r:-51deg;--d:0.35s"/><rect class="carreau" x="120" y="130" width="28" height="28" rx="4" style="--tx:-39px;--ty:29px;--r:26deg;--d:0.40s"/></svg>
+        <h3>Organisation</h3>
+      </li>
+      <li class="entre arche aube" style="--e:.24s">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="60" cy="110" r="15" fill="currentColor"/><path class="onde" style="--d:.3s" d="M85 77a42 42 0 0 1 0 66"/><path class="onde" style="--d:.5s" d="M102 54a70 70 0 0 1 0 112"/><path class="onde" style="--d:.7s" d="M119 32a98 98 0 0 1 0 156"/></svg>
+        <h3>Communication</h3>
+      </li>
+    </ul>
+    <ul class="qualites entre">
+      <li><svg viewBox="-34 -34 68 68" aria-hidden="true"><use href="#fleur"/></svg>Sérieuse et responsable</li>
+      <li><svg viewBox="-34 -34 68 68" aria-hidden="true"><use href="#fleur"/></svg>Dynamique et motivée</li>
+      <li><svg viewBox="-34 -34 68 68" aria-hidden="true"><use href="#fleur"/></svg>Organisée</li>
+      <li><svg viewBox="-34 -34 68 68" aria-hidden="true"><use href="#fleur"/></svg>Sociable et à l'écoute</li>
+      <li><svg viewBox="-34 -34 68 68" aria-hidden="true"><use href="#fleur"/></svg>Esprit d'équipe</li>
+    </ul>
   </section>
 
   <section class="objectif" id="objectifs">
-    <div class="cadre section">
+    <div class="soleil" aria-hidden="true"></div>
+    <svg class="rivage" viewBox="0 0 1100 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <path fill="#35588f" d="M0 128h1100v102H0z"/>
+      <path d="M640 146h210M690 160h120M610 176h90M770 178h110M700 194h90" stroke="#ffe3b8" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+      <path fill="#f1dfe6" d="M330 206v-92h28a46 46 0 0 1 92 0h22v92z"/><path fill="#dcc4d3" d="M404 68a46 46 0 0 1 46 46h22v92h-40v-92c0-22-10-38-28-46z"/>
+      <path fill="#fbeef0" d="M430 210v-62h76v-20a22 22 0 0 1 44 0v20h18v62z"/><path d="M404 56v14M528 96v12" stroke="#173b72" stroke-width="3"/>
+      <path fill="#1d5fa8" d="M372 206v-40a16 16 0 0 1 32 0v40zM480 210v-28a12 12 0 0 1 24 0v28zM346 146v-8a6 6 0 0 1 12 0v8zM526 176v-8a6 6 0 0 1 12 0v8z"/>
+      <path d="M296 212c4-34-8-50 2-84" stroke="#3a3350" stroke-width="8" fill="none"/><g fill="#4d5a45"><ellipse cx="284" cy="122" rx="34" ry="22"/><ellipse cx="316" cy="126" rx="28" ry="20"/><ellipse cx="300" cy="104" rx="28" ry="20"/></g>
+      <path fill="#f3f7f9" d="M0 188q170-26 340 2t330 6 430-4v40H0z"/>
+    </svg>
+    <div class="cadre">
       <h2>Mes objectifs</h2>
-      <p>Acquérir de nouvelles connaissances et développer mes compétences pour préparer mon avenir professionnel.</p>
+      <p class="entre">Acquérir de nouvelles connaissances et développer mes compétences pour préparer mon avenir professionnel.</p>
     </div>
   </section>
 
-  <section class="cadre section deux" id="contact">
-    <h2>Me contacter</h2>
-    <div>
-      <p>Vous pouvez m'écrire par e-mail :</p>
-      <a class="courriel" href="mailto:mahabakir04@gmail.com">mahabakir04@gmail.com</a>
-      <p class="reseau">Ou me retrouver sur <a href="https://www.linkedin.com/in/maha-bakir-861942442" target="_blank" rel="noopener">LinkedIn</a>.</p>
+  <section class="cadre contact" id="contact">
+    <h2 class="entre">Me contacter</h2>
+    <p>Vous pouvez m'écrire par e-mail ou me retrouver sur LinkedIn.</p>
+    <a class="courriel" href="mailto:mahabakir04@gmail.com">mahabakir04@gmail.com</a>
+    <div class="actions">
+      <button class="bouton" id="copier" type="button" aria-live="polite">Copier l'adresse</button>
+      <a class="bouton clair" href="https://www.linkedin.com/in/maha-bakir-861942442" target="_blank" rel="noopener">Voir mon LinkedIn</a>
     </div>
   </section>
 </main>
 
 <footer class="cadre">Maha Bakir, Djerba et Tunis, Tunisie</footer>
+<canvas id="petales" aria-hidden="true"></canvas>
+
+<script>
+(() => {
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const borne = v => Math.max(0, Math.min(1, v));
+
+  // Apparitions au défilement
+  const vus = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('vu'); vus.unobserve(e.target); }
+  }), { threshold: .2 });
+  $$('.entre').forEach(e => vus.observe(e));
+
+  // Le texte s'éclaire mot à mot
+  const lecture = $('.lecture');
+  lecture.innerHTML = lecture.textContent.split(' ').map(m => `<span class="mot">${m}</span>`).join(' ');
+  const mots = $$('.mot');
+
+  // Le bateau va de Djerba vers la prochaine étape, le soleil se lève
+  const trajet = $('#trajet'), etapes = $$('#trajet li'), aurore = $('.objectif');
+  const etroit = matchMedia('(max-width: 760px)');
+  function defile() {
+    const h = innerHeight;
+    const l = lecture.getBoundingClientRect();
+    const lu = calme ? 1 : borne((h * .88 - l.top) / (l.height + h * .3));
+    mots.forEach((m, i) => m.classList.toggle('lu', i < lu * mots.length + .01));
+
+    const t = trajet.getBoundingClientRect(), v = etroit.matches;
+    const p = calme ? 1 : borne((h * .8 - t.top) / (v ? t.height : h * .5));
+    const pos = etapes.map(e => v ? e.offsetTop + 15 : e.offsetLeft + 9);
+    const fin = (pos[1] + pos[2]) / 2, ici = pos[0] + p * (fin - pos[0]);
+    trajet.style.setProperty('--x', (v ? 0 : ici) + 'px');
+    trajet.style.setProperty('--y', (v ? ici : 0) + 'px');
+    etapes.forEach((e, i) => e.classList.toggle('atteint', ici >= pos[i] - 1 && t.top < h));
+
+    const a = aurore.getBoundingClientRect();
+    aurore.style.setProperty('--s', calme ? 1 : borne((h - a.top) / a.height));
+  }
+  let prevu = false;
+  const demande = () => { if (!prevu) { prevu = true; requestAnimationFrame(() => { prevu = false; defile(); }); } };
+  addEventListener('scroll', demande, { passive: true });
+  addEventListener('resize', demande);
+  document.fonts.ready.then(defile);
+  defile();
+
+  // Pétales de bougainvillier
+  const toile = $('#petales'), c = toile.getContext('2d');
+  let petales = [], tourne = false, avant = 0, hauteur = scrollY;
+  function envol(x, y, large, n, force) {
+    if (calme) return;
+    for (let i = 0; i < n; i++) petales.push({
+      x: x + (Math.random() - .5) * large, y: y + Math.random() * 30,
+      vx: (Math.random() - .6) * force, vy: -Math.random() * force * .6, r: Math.random() * 6,
+      w: (Math.random() - .5) * 3, t: (7 + Math.random() * 7) * (etroit.matches ? .7 : 1), ph: Math.random() * 6, att: Math.random() * (force > 100 ? .1 : 3),
+      col: ['#c72c77', '#e2609c', '#d84389'][i % 3]
+    });
+    if (!tourne) { tourne = true; avant = performance.now(); hauteur = scrollY; requestAnimationFrame(image); }
+  }
+  function image(now) {
+    const dt = Math.min(.1, Math.max(0, now - avant) / 1000), glisse = scrollY - hauteur, d = Math.min(2, devicePixelRatio || 1);
+    avant = now; hauteur = scrollY;
+    // Les pétales suivent la page : ils restent près de la porte et ne couvrent pas les textes
+    petales.forEach(p => p.y -= glisse);
+    if (toile.width !== Math.round(innerWidth * d) || toile.height !== Math.round(innerHeight * d)) { toile.width = Math.round(innerWidth * d); toile.height = Math.round(innerHeight * d); }
+    c.setTransform(d, 0, 0, d, 0, 0);
+    c.clearRect(0, 0, innerWidth, innerHeight);
+    petales = petales.filter(p => p.y < innerHeight + 30 && p.y > -300);
+    for (const p of petales) {
+      if ((p.att -= dt) > 0) continue;
+      p.ph += dt * 2;
+      p.vx += (-14 + Math.sin(p.ph) * 34 - p.vx) * dt * 1.6;
+      p.vy += (62 + p.t * 3 - p.vy) * dt * 1.6;
+      p.x += p.vx * dt; p.y += p.vy * dt; p.r += p.w * dt;
+      c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.scale(1, .45 + .55 * Math.abs(Math.cos(p.ph)));
+      c.fillStyle = p.col; c.beginPath(); c.moveTo(0, p.t);
+      c.bezierCurveTo(-p.t, p.t * .4, -p.t * .8, -p.t * .8, 0, -p.t);
+      c.bezierCurveTo(p.t * .8, -p.t * .8, p.t, p.t * .4, 0, p.t); c.fill(); c.restore();
+    }
+    if (petales.length) requestAnimationFrame(image); else tourne = false;
+  }
+  setTimeout(() => { const s = $('.seuil').getBoundingClientRect(); if (s.top < innerHeight && s.bottom > 0) envol(s.left + s.width * .15, s.top + 10, s.width * .6, etroit.matches ? 9 : 20, 40); }, 1700);
+
+  // Copier l'adresse
+  const copier = $('#copier');
+  copier.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('mahabakir04@gmail.com');
+      copier.textContent = 'Adresse copiée';
+      const b = copier.getBoundingClientRect(); envol(b.left + b.width / 2, b.top, b.width, 18, 260);
+    } catch { copier.textContent = 'Copie impossible'; }
+    setTimeout(() => copier.textContent = "Copier l'adresse", 2500);
+  });
+})();
+</script>
 </body>
 </html>
