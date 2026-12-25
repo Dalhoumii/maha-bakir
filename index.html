@@ -478,10 +478,18 @@ footer { border-top: 1px solid var(--trait); padding-block: 2rem; color: var(--d
   const copier = $('#copier');
   copier.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText('mahabakir04@gmail.com');
+      try { await navigator.clipboard.writeText('mahabakir04@gmail.com'); }
+      catch {
+        // Navigateurs intégrés aux applications : copie par sélection
+        const z = document.createElement('textarea');
+        z.value = 'mahabakir04@gmail.com'; z.readOnly = true; z.style.cssText = 'position:fixed;top:0;opacity:0';
+        document.body.append(z); z.select();
+        const ok = document.execCommand('copy'); z.remove(); copier.focus({ preventScroll: true });
+        if (!ok) throw 0;
+      }
       copier.textContent = 'Adresse copiée';
       const b = copier.getBoundingClientRect(); envol(b.left + b.width / 2, b.top, b.width, 18, 260);
-    } catch { copier.textContent = 'Copie impossible'; }
+    } catch { copier.textContent = 'Touchez l\'adresse ci-dessus'; }
     setTimeout(() => copier.textContent = "Copier l'adresse", 2500);
   });
 })();
