@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maha Bakir, étudiante en gestion</title>
+<meta name="description" content="Maha Bakir, étudiante en 2e année de gestion à l'ISCAE Manouba. Parcours, compétences et objectifs.">
+<meta property="og:title" content="Maha Bakir, étudiante en gestion">
+<meta property="og:description" content="Parcours, compétences et objectifs.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f3f7f9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 30V15a11 11 0 0 1 22 0v15z' fill='%231d5fa8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+/* Palette : murs blanchis à la chaux, portes bleues et oliviers de Djerba */
+:root {
+  --chaux: #f3f7f9;
+  --blanc: #ffffff;
+  --encre: #14293d;
+  --doux: #4a6075;
+  --porte: #1d5fa8;
+  --ciel: #cfe3f0;
+  --olive: #66743a;
+  --trait: #cbd8e1;
+  --titre: "Young Serif", Georgia, serif;
+  --texte: "Figtree", system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--chaux); color: var(--encre); font: 400 1.0625rem/1.65 var(--texte); }
+a { color: inherit; }
+a:focus-visible { outline: 3px solid var(--porte); outline-offset: 4px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.1; text-wrap: balance; }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.5rem); }
+p { max-width: 60ch; text-wrap: pretty; }
+ul { list-style: none; padding: 0; }
+.cadre { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+.haut { display: flex; justify-content: space-between; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; padding-block: 1.25rem; }
+.haut > a { font-family: var(--titre); font-size: 1.2rem; text-decoration: none; }
+.haut ul { display: flex; gap: 1.5rem; }
+.haut li a { display: block; padding-block: .5rem; text-decoration: none; font-weight: 500; }
+.haut li a:hover { color: var(--porte); }
+
+.accueil { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3rem; align-items: center; padding-block: 2.5rem 5rem; }
+h1 { font-size: clamp(3.25rem, 9vw, 6.25rem); line-height: .98; letter-spacing: -.02em; }
+.accueil p { margin-top: 1.5rem; font-size: 1.2rem; color: var(--doux); max-width: 38ch; }
+.bouton { display: inline-block; margin-top: 2rem; padding: .8rem 1.5rem; background: var(--porte); color: #fff; text-decoration: none; font-weight: 600; border-radius: 6px; }
+.bouton:hover { background: #174d89; }
+.accueil img { width: 100%; max-width: 420px; height: auto; display: block; justify-self: end; border: 12px solid var(--porte); border-bottom-width: 0; border-radius: 210px 210px 0 0; }
+
+.bande { background: var(--blanc); }
+.section { padding-block: 5rem; }
+.deux { display: grid; grid-template-columns: 1fr 1.6fr; gap: 1.5rem 3rem; }
+.deux p + p { margin-top: 1rem; }
+
+.trajet { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3rem; }
+.trajet li { position: relative; padding: 2rem 2rem 0 0; border-top: 2px solid var(--porte); }
+.trajet li::before { content: ""; position: absolute; top: -9px; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--porte); }
+.trajet li:last-child { border-top-style: dashed; }
+.trajet li:last-child::before { background: var(--chaux); border: 2px solid var(--porte); }
+.trajet h3 { font-size: 1.4rem; margin-bottom: .5rem; }
+.trajet p { color: var(--doux); }
+
+.competences { display: grid; gap: .25rem; }
+.competences li { font-family: var(--titre); font-size: clamp(1.9rem, 5vw, 3.25rem); line-height: 1.25; color: var(--porte); }
+.qualites { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--trait); display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem 2rem; }
+.qualites li { font-weight: 500; }
+
+.objectif { background: var(--porte); color: #fff; }
+.objectif p { font-family: var(--titre); font-size: clamp(1.4rem, 3.2vw, 2.15rem); line-height: 1.4; max-width: 30em; margin-top: 1.5rem; }
+.objectif h2 { font: 600 1.0625rem/1.4 var(--texte); color: var(--ciel); }
+
+.courriel { display: inline-block; margin-top: .5rem; font-family: var(--titre); font-size: clamp(1.3rem, 4vw, 2.15rem); color: var(--porte); text-decoration-thickness: 2px; text-underline-offset: .25em; overflow-wrap: anywhere; }
+.reseau { margin-top: 1.5rem; }
+.reseau a { color: var(--porte); font-weight: 600; text-underline-offset: .2em; }
+.reseau a:hover, .courriel:hover { color: var(--encre); }
+
+footer { border-top: 1px solid var(--trait); padding-block: 2rem; color: var(--doux); }
+
+@media (max-width: 760px) {
+  .accueil { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 1.5rem 3.5rem; }
+  .accueil img { max-width: 340px; justify-self: center; }
+  .section { padding-block: 3.5rem; }
+  .deux { grid-template-columns: 1fr; }
+  .trajet { grid-template-columns: 1fr; margin-left: 8px; }
+  .trajet li, .trajet li:last-child { border-top: 0; border-left: 2px solid var(--porte); padding: 0 0 2.25rem 1.75rem; }
+  .trajet li:last-child { border-left-style: dashed; padding-bottom: 0; }
+  .trajet li::before { top: 5px; left: -9px; }
+}
+@media (max-width: 420px) { .haut ul { gap: 1.1rem; } .qualites { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="cadre haut" id="haut">
+  <a href="#haut">Maha Bakir</a>
+  <nav aria-label="Navigation principale">
+    <ul>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="cadre accueil">
+    <div>
+      <h1>Maha Bakir</h1>
+      <p>Étudiante en deuxième année de gestion à l'ISCAE Manouba. J'ai 20 ans, je réside à Djerba et j'étudie à Tunis.</p>
+      <a class="bouton" href="#parcours">Découvrir mon parcours</a>
+    </div>
+    <img src="maha.jpg" width="723" height="904" alt="Portrait de Maha Bakir">
+  </section>
+
+  <section class="bande">
+    <div class="cadre section deux">
+      <h2>À propos de moi</h2>
+      <div>
+        <p>Je souhaite développer mes connaissances, découvrir de nouvelles expériences et améliorer mes compétences personnelles et professionnelles.</p>
+        <p>Je suis actuellement en phase de découverte et d'apprentissage.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cadre section" id="parcours">
+    <h2>Mon parcours</h2>
+    <ol class="trajet" style="list-style:none;padding:0">
+      <li><h3>Djerba</h3><p>L'île où je réside.</p></li>
+      <li><h3>Tunis</h3><p>Deuxième année en gestion à l'ISCAE Manouba, en cours.</p></li>
+      <li><h3>Prochaine étape</h3><p>Participer à l'organisation d'un événement, pour développer mes compétences pratiques.</p></li>
+    </ol>
+  </section>
+
+  <section class="bande" id="competences">
+    <div class="cadre section deux">
+      <h2>Compétences et qualités</h2>
+      <div>
+        <ul class="competences"><li>Coordination</li><li>Organisation</li><li>Communication</li></ul>
+        <ul class="qualites">
+          <li>Sérieuse et responsable</li>
+          <li>Dynamique et motivée</li>
+          <li>Organisée</li>
+          <li>Sociable et à l'écoute</li>
+          <li>Esprit d'équipe</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="objectif" id="objectifs">
+    <div class="cadre section">
+      <h2>Mes objectifs</h2>
+      <p>Acquérir de nouvelles connaissances et développer mes compétences pour préparer mon avenir professionnel.</p>
+    </div>
+  </section>
+
+  <section class="cadre section deux" id="contact">
+    <h2>Me contacter</h2>
+    <div>
+      <p>Vous pouvez m'écrire par e-mail :</p>
+      <a class="courriel" href="mailto:mahabakir04@gmail.com">mahabakir04@gmail.com</a>
+      <p class="reseau">Ou me retrouver sur <a href="https://www.linkedin.com/in/maha-bakir-861942442" target="_blank" rel="noopener">LinkedIn</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="cadre">Maha Bakir, Djerba et Tunis, Tunisie</footer>
+</body>
+</html>
